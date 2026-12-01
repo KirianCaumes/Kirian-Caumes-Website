@@ -1,6 +1,6 @@
 ---
 name: commit
-description: Commits the current work of kiriancaumes.fr with a gitmoji message, the way the husky hooks expect (lint-staged with tsc, eslint, stylelint, prettier and cspell). Use when the user types /commit or asks to commit (« commit », « commite »), with or without a message of their own.
+description: Commits the current work of kiriancaumes.fr with a gitmoji message, the way the husky hooks expect (lint-staged with tsc, oxfmt, stylelint and cspell). Use when the user types /commit or asks to commit (« commit », « commite »), with or without a message of their own.
 ---
 
 # Commit
@@ -9,8 +9,8 @@ Typing `/commit` is the go: commit without asking for the message to be validate
 
 ## 1. The hooks stay in charge
 
-- `pre-commit` runs lint-staged (`.lintstagedrc.js`): `tsc --noEmit`, `prettier --check`, `eslint --max-warnings=0`
-  (a `max-len` warning above 160 characters is enough to refuse), `stylelint --max-warnings 0`, and **cspell on
+- `pre-commit` runs lint-staged (`.lintstagedrc.js`): `tsc --noEmit`, `oxfmt --check`,
+  `stylelint --max-warnings 0`, and **cspell on
   every staged file**, English and French dictionaries. A new proper noun or tech word (a library, a product, a
   place) goes in the `words` list of `cspell.config.js`, in its section, and is staged with the commit.
 - `prepare-commit-msg` runs gitmoji only on a terminal; from here it keeps the message as written, so the message

@@ -1,23 +1,24 @@
 'use client'
 
 import classNames from 'classnames'
-import { Reveal } from 'react-awesome-reveal'
-import Link from 'next/link'
 import Image from 'next/image'
-import styles from 'views/home/index.module.scss'
-import useIndex from 'views/home/index.hook'
+import Link from 'next/link'
+import { Reveal } from 'react-awesome-reveal'
 import CareerCard from 'components/containers/cards/career-card/career-card.component'
 import ContactCard from 'components/containers/cards/contact-card/contact-card.component'
 import FlatCard from 'components/containers/cards/flat-card/flat-card.component'
 import IconCard from 'components/containers/cards/icon-card/icon-card.component'
 import SkillCard from 'components/containers/cards/skill-card/skill-card.component'
 import Columns from 'components/containers/columns/columns.component'
+import Container from 'components/containers/container/container.component'
 import Tag from 'components/containers/tag/tag.component'
 import Border from 'components/elements/border/border.component'
 import Icon from 'components/elements/icon/icon.component'
 import Title from 'components/elements/title/title.component'
 import Button from 'components/inputs/button/button.component'
-import Container from 'components/containers/container/container.component'
+import useHome from 'views/home/home.hook'
+import styles from 'views/home/home.module.scss'
+import type { ReactElement } from 'react'
 
 // Half a block away over 1 s: more visible than the library default (24px, 600 ms), softer than v4 (a full block)
 const REVEAL_FROM = {
@@ -26,7 +27,7 @@ const REVEAL_FROM = {
     right: { opacity: 0, x: '50%' },
 } as const
 
-export interface IndexProps {
+export interface HomeProps {
     /** Date captured at server (pre)render, reused client-side so date-derived text never mismatches at hydration */
     readonly now: Date
 }
@@ -35,8 +36,8 @@ export interface IndexProps {
  * Home page
  * @returns JSX.Element
  */
-export default function Index({ now }: IndexProps) {
-    const { age, workingYears } = useIndex({ now })
+export default function Home({ now }: HomeProps): ReactElement {
+    const { age, workingYears } = useHome({ now })
 
     return (
         <main className={styles['index-page']}>
@@ -368,31 +369,26 @@ export default function Index({ now }: IndexProps) {
                                 {
                                     title: 'Référent technique & qualité logicielle',
                                     description:
-                                        // eslint-disable-next-line max-len
                                         "Garant de la qualité, de la maintenabilité et des bonnes pratiques de développement via la mise en place de standards de qualité logicielle. Définition d'architectures full stack scalables en React et NestJS pour des applications métier critiques.",
                                 },
                                 {
                                     title: 'Cadrage fonctionnel & pilotage technique',
                                     description:
-                                        // eslint-disable-next-line max-len
                                         "Animation d'ateliers de cadrage fonctionnel et pilotage des décisions techniques avec les parties prenantes métier dans des secteurs variés : recrutement, transport, immobilier, informatique, etc.",
                                 },
                                 {
                                     title: "Mentorat & accompagnement d'équipes",
                                     description:
-                                        // eslint-disable-next-line max-len
                                         "Montée en compétence de développeurs juniors sur plusieurs projets : code reviews, pair programming et animation d'ateliers techniques.",
                                 },
                                 {
                                     title: 'Architecture cloud & DevOps',
                                     description:
-                                        // eslint-disable-next-line max-len
                                         "Conception et mise en œuvre d'architectures cloud Azure et On-Premise (AKS), conteneurisation Docker, pipelines CI/CD automatisés et déploiements haute disponibilité.",
                                 },
                                 {
                                     title: 'Développement assisté par IA',
                                     description:
-                                        // eslint-disable-next-line max-len
                                         "Mise en place du développement assisté par IA sur les projets de l'agence : un outillage Claude Code commun, de la revue de code à la recette, et des agents Azure OpenAI livrés dans les applications clients.",
                                 },
                             ]}
@@ -411,13 +407,11 @@ export default function Index({ now }: IndexProps) {
                                 {
                                     title: "Développement d'applications web métier pour PME et grands groupes",
                                     description:
-                                        // eslint-disable-next-line max-len
                                         "Prise en charge complète d'applications web de A à Z : Frontend, Backend (API REST sécurisées) et Base de données, incluant maintenance et évolutions.",
                                 },
                                 {
                                     title: 'Suivi technique et relation client',
                                     description:
-                                        // eslint-disable-next-line max-len
                                         "Rédaction de spécifications fonctionnelles, pilotage de projets, coordination avec les clients et conception d'architectures cloud.",
                                 },
                             ]}
@@ -446,7 +440,6 @@ export default function Index({ now }: IndexProps) {
                                 {
                                     title: 'Développement de sites web vitrines modernes et ergonomiques',
                                     description:
-                                        // eslint-disable-next-line max-len
                                         "Apprentissage de WordPress et de son écosystème, incluant WooCommerce et autres plugins gravitants dans l'écosystème du CMS",
                                 },
                             ]}
@@ -708,7 +701,7 @@ export default function Index({ now }: IndexProps) {
                                     <a
                                         aria-label="github.com/KirianCaumes, ouvre dans un nouvel onglet"
                                         href="https://github.com/KirianCaumes"
-                                        // eslint-disable-next-line react/no-invalid-html-attribute
+                                        // eslint-disable-next-line react-js/no-invalid-html-attribute -- `me` is a valid rel (IndieWeb identity link), unknown to the plugin
                                         rel="me noopener noreferrer"
                                         target="_blank"
                                     >

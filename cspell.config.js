@@ -18,6 +18,8 @@ module.exports = {
         '.git/**',
         'public/documents/**',
         'public/llms.txt',
+        // Rule names of the plugins
+        'oxlint.config.mts',
     ],
     ignoreWords: [
         // About libraries
@@ -34,6 +36,9 @@ module.exports = {
         'stylelintcache',
         'turbopack',
         'llms',
+        'oxlint',
+        'oxfmt',
+        'tsgolint',
     ],
     words: [
         // Specific to the project

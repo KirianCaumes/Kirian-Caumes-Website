@@ -1,6 +1,6 @@
 /** @type {import('knip').KnipConfig} */
 const config = {
-    ignoreDependencies: ['sharp', 'eslint-config-next', 'postcss-scss'],
+    ignoreDependencies: ['sharp', 'postcss-scss'],
     ignoreExportsUsedInFile: {
         interface: true,
         type: true,

@@ -1,10 +1,11 @@
 'use client'
 
-import React from 'react'
 import classNames from 'classnames'
 import Link from 'next/link'
-import styles from 'components/layout/navbar/navbar.module.scss'
+import React from 'react'
 import useNavbar from 'components/layout/navbar/navbar.hook'
+import styles from 'components/layout/navbar/navbar.module.scss'
+import type { ReactElement } from 'react'
 
 export interface NavbarItem extends Pick<Parameters<typeof Link>[0], 'children'> {
     /** Href */
@@ -24,8 +25,7 @@ export interface NavbarProps {
  * A navbar
  * @returns JSX.Element
  */
-// eslint-disable-next-line react/require-default-props
-export default function Navbar({ itemsMain, itemsEnd, itemHome }: NavbarProps) {
+export default function Navbar({ itemsMain, itemsEnd, itemHome }: NavbarProps): ReactElement {
     const { isOpen, ref, toggleIsOpen, onClickLink } = useNavbar()
 
     return (
@@ -46,14 +46,13 @@ export default function Navbar({ itemsMain, itemsEnd, itemHome }: NavbarProps) {
                 {[itemsMain, itemsEnd].map((list, y) => (
                     <ul
                         className={styles['navbar-list']}
-                        // eslint-disable-next-line react/no-array-index-key
+                        // eslint-disable-next-line react/no-array-index-key -- The main and end lists, always in this order
                         key={`navbar-item_list_${y}`}
                     >
-                        {list?.map((item, i) => (
+                        {list?.map(item => (
                             <li
                                 className={classNames(styles['navbar-item'])}
-                                // eslint-disable-next-line react/no-array-index-key
-                                key={`navbar-item_${i}`}
+                                key={item.href}
                             >
                                 <Link
                                     href={item.href}

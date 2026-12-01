@@ -1,21 +1,20 @@
-import React from 'react'
-import Link from 'next/link'
-import Image from 'next/image'
 import classNames from 'classnames'
-import styles from 'components/layout/layout/layout.module.scss'
-import useLayout from 'components/layout/layout/layout.hook'
-import Navbar from 'components/layout/navbar/navbar.component'
+import Image from 'next/image'
+import Link from 'next/link'
+import React from 'react'
 import Container from 'components/containers/container/container.component'
-import type { ComponentProps } from 'react'
+import useLayout from 'components/layout/layout/layout.hook'
+import styles from 'components/layout/layout/layout.module.scss'
+import Navbar from 'components/layout/navbar/navbar.component'
+import type { ComponentProps, ReactElement } from 'react'
 
-// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface LayoutProps extends Pick<ComponentProps<'div'>, 'children' | 'className'> {}
 
 /**
  * App layout
  * @returns JSX.Element
  */
-export default function Layout({ children, className }: LayoutProps) {
+export default function Layout({ children, className }: LayoutProps): ReactElement {
     const { publicRuntimeConfig, currentYear } = useLayout()
 
     return (

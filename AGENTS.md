@@ -9,14 +9,14 @@ architecture rather than flattening it.
 
 ## Structure
 
-- `src/app/`: the routes. `layout.tsx` (fonts, metadata from `config.ts`, `Layout`, GDPR banner), `page.tsx` (home,
+- `src/app/`: the routes. `layout.tsx` (fonts, metadata from `config.const.ts`, `Layout`, GDPR banner), `page.tsx` (home,
   injects the JSON-LD), `mentions-legales/`, `not-found.tsx`, `robots.ts`, `sitemap.ts`.
-- `src/views/<page>/`: one folder per page, `index.component.tsx` + `index.hook.ts` + `index.module.scss`. The home
+- `src/views/<page>/`: one folder per page, `<page>.component.tsx` + `<page>.hook.ts` + `<page>.module.scss`. The home
   page holds all the profile texts.
 - `src/components/`: `containers/` (cards, columns, container, tag), `elements/` (border, emoji, icon, title),
   `inputs/` (button), `layout/` (layout, navbar, gdpr-banner).
 - `src/styles/`: `abstracts/` (`_variables.scss` colors and breakpoints, `_mixins.scss`), `bases/`, `index.scss`.
-- `src/config.ts`: `publicRuntimeConfig` (URL, title, description, GA id). `src/lib/structured-data.ts`: the
+- `src/config.const.ts`: `publicRuntimeConfig` (URL, title, description, GA id). `src/lib/structured-data.const.ts`: the
   schema.org `Person` / `ProfilePage` / `WebSite` graph.
 - `public/`: `documents/` (the CV: `Kirian-CAUMES-CV - Source.html` is the source, `Kirian-CAUMES-CV.pdf` the
   export), `llms.txt`, `manifest.webmanifest`, images and icons.
@@ -33,17 +33,17 @@ and 5000). There is no database: once `node_modules` is installed, everything ru
 | ----------------- | -------------------------------------------------------------------- |
 | Dev               | `npm run dev`                                                        |
 | Typecheck         | `npx tsc --noEmit`                                                   |
-| Lint              | `npm run eslint[:fix]`, `npm run stylelint[:fix]`                    |
-| Format            | `npm run prettier[:fix]`                                             |
+| Lint              | `npm run oxlint[:fix]`, `npm run stylelint[:fix]`                    |
+| Format            | `npm run oxfmt[:fix]`                                                |
 | Spellcheck        | `npm run cspell` (English and French; new words go in `cspell.config.js`) |
 | Dead code         | `npm run knip`                                                       |
 | SCSS typings      | `npm run typed-scss-modules` after any `.module.scss` change         |
 | Build             | `npm run build`                                                      |
 | CV PDF            | see « The CV » below                                                 |
 
-Before handing work back, run `npx tsc --noEmit`, `npm run eslint` and `npm run prettier` (plus `stylelint` after
-an SCSS change) on what changed. `max-len` is 160 and lint-staged runs eslint with `--max-warnings=0`: a warning
-blocks the commit.
+Before handing work back, run `npx tsc --noEmit`, `npm run oxlint` and `npm run oxfmt` (plus `stylelint` after an
+SCSS change) on what changed. `max-len` is 160 and Oxlint fails on warnings (`denyWarnings`). lint-staged runs
+`tsc`, `oxfmt --check`, `stylelint` and cspell on commit.
 
 ## Working rules
 
@@ -81,9 +81,9 @@ each of them:
 
 | Where                                             | What                                                             |
 | ------------------------------------------------- | ---------------------------------------------------------------- |
-| `src/views/home/index.component.tsx`              | intro, skill cards, `CareerCard` periods and missions, hobbies  |
-| `src/config.ts` and `public/manifest.webmanifest` | the same `description`, twice                                    |
-| `src/lib/structured-data.ts`                      | `jobTitle`, `knowsAbout`, `worksFor.startDate`, diplomas, `sameAs` |
+| `src/views/home/home.component.tsx`               | intro, skill cards, `CareerCard` periods and missions, hobbies  |
+| `src/config.const.ts` and `public/manifest.webmanifest` | the same `description`, twice                                    |
+| `src/lib/structured-data.const.ts`                | `jobTitle`, `knowsAbout`, `worksFor.startDate`, diplomas, `sameAs` |
 | `public/llms.txt`                                 | the profile for LLMs                                             |
 | `public/documents/Kirian-CAUMES-CV - Source.html` | the CV, and the « Dernière mise à jour » line of the intro       |
 
@@ -113,12 +113,12 @@ The site follows the RGAA 4.1.2; audit with `/rgaa-audit`. Pieces that settle a 
 - A `target="_blank"` link has an `aria-label` « <destination>, ouvre dans un nouvel onglet » (RGAA 13.2).
 - `Emoji` renders a `role="img"` with its `label`, or `aria-hidden` without one (RGAA 13.5).
 - `Title` gives the heading levels (RGAA 9.1); `Layout` gives the `header` / `nav` / `main` / `footer` landmarks.
-- `html lang` comes from `config.ts`. react-awesome-reveal 5 keeps `Reveal` content visible without JavaScript
+- `html lang` comes from `config.const.ts`. react-awesome-reveal 5 keeps `Reveal` content visible without JavaScript
   (`scripting: none`) and with reduced motion, through its own stylesheet (RGAA 13.8).
 - Repeated items are lists: `SkillCard` tags are a `ul`, `CareerCard` missions a `dl` (RGAA 9.3).
 - Known debt, not to extend: the home page still spaces some blocks with `<br />` (RGAA 8.9); the intro uses
   paragraphs with a margin, new code uses margins or `gap`.
 
-SEO: metadata in `app/layout.tsx` and each `page.tsx` from `config.ts`; JSON-LD in `lib/structured-data.ts`;
+SEO: metadata in `app/layout.tsx` and each `page.tsx` from `config.const.ts`; JSON-LD in `lib/structured-data.const.ts`;
 `robots.ts` allows the AI crawlers by name; `sitemap.ts` lists the home only; `mentions-legales` is `noindex`;
 `public/llms.txt` is the profile for LLMs.

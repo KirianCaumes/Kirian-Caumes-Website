@@ -1,19 +1,19 @@
 'use client'
 
 import Link from 'next/link'
-import styles from 'components/layout/gdpr-banner/gdpr-banner.module.scss'
-import useGdprBanner from 'components/layout/gdpr-banner/gdpr-banner.hook'
 import Button from 'components/inputs/button/button.component'
+import useGdprBanner from 'components/layout/gdpr-banner/gdpr-banner.hook'
+import styles from 'components/layout/gdpr-banner/gdpr-banner.module.scss'
 
 /**
  * GdprBanner
  * @returns JSX.Element
  */
-export default function GdprBanner(): React.ReactElement {
+export default function GdprBanner(): React.ReactElement | null {
     const { isVisible, onAccept, onRefuse } = useGdprBanner()
 
     if (!isVisible) {
-        return null as never
+        return null
     }
 
     return (

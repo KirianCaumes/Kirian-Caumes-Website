@@ -1,8 +1,8 @@
-import { useState, useCallback } from 'react'
 import Cookie from 'js-cookie'
+import { useState, useCallback } from 'react'
 import ReactGA from 'react-ga4'
 import { useMount } from 'react-use'
-import { publicRuntimeConfig } from 'config'
+import { publicRuntimeConfig } from 'config.const'
 
 const ACCEPT_COOKIE_NAME = 'accept_cookies'
 

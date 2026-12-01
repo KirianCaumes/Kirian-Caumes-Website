@@ -1,14 +1,14 @@
 import { useMemo } from 'react'
-import { publicRuntimeConfig } from 'config'
-import type { IndexProps } from 'views/home/index.component'
+import { publicRuntimeConfig } from 'config.const'
+import type { HomeProps } from 'views/home/home.component'
 
-export type UseIndexHookParams = Pick<IndexProps, 'now'>
+export type UseHomeHookParams = Pick<HomeProps, 'now'>
 
 /**
- * Use Index page hook
+ * Use Home page hook
  * @returns UseIndexHookReturns
  */
-export default function useIndex({ now }: UseIndexHookParams) {
+export default function useHome({ now }: UseHomeHookParams) {
     const age = useMemo(() => Math.abs(new Date(now.getTime() - new Date(1997, 1, 21).getTime()).getUTCFullYear() - 1970), [now])
     const workingYears = useMemo(() => {
         const monthDiff = now.getMonth() - new Date(2016, 8).getMonth()

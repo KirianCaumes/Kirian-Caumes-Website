@@ -1,12 +1,20 @@
-/* eslint-disable max-len */
-import React from 'react'
 import classNames from 'classnames'
+import React from 'react'
 import styles from 'components/elements/icon/icon.module.scss'
+import type { ReactElement } from 'react'
 
 export interface IconProps {
     /** Name */
     readonly name:
-        'linkedin' | 'github' | 'balloon_laughing' | 'balloon_naughty' | 'balloon_dead' | 'mail' | 'star_full' | 'star_half' | 'star_empty'
+        | 'linkedin'
+        | 'github'
+        | 'balloon_laughing'
+        | 'balloon_naughty'
+        | 'balloon_dead'
+        | 'mail'
+        | 'star_full'
+        | 'star_half'
+        | 'star_empty'
     /** IsColored */
     readonly isColored?: boolean
 }
@@ -15,7 +23,7 @@ export interface IconProps {
  * An Icon
  * @returns JSX.Element
  */
-export default function Icon({ name, isColored = false }: IconProps) {
+export default function Icon({ name, isColored = false }: IconProps): ReactElement | null {
     switch (name) {
         case 'linkedin':
             return (
@@ -193,6 +201,6 @@ export default function Icon({ name, isColored = false }: IconProps) {
                 </svg>
             )
         default:
-            return null as never
+            return null
     }
 }

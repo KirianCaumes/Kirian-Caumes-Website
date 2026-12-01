@@ -1,17 +1,18 @@
 'use client'
 
 import { useRouter } from 'next/navigation'
-import styles from 'views/not-found/index.module.scss'
 import Container from 'components/containers/container/container.component'
-import Emoji from 'components/elements/emoji/emojis.component'
+import Emoji from 'components/elements/emoji/emoji.component'
 import Title from 'components/elements/title/title.component'
 import Button from 'components/inputs/button/button.component'
+import styles from 'views/not-found/not-found.module.scss'
+import type { ReactElement } from 'react'
 
 /**
  * 404 page content
  * @returns JSX.Element
  */
-export default function NotFound() {
+export default function NotFound(): ReactElement {
     const router = useRouter()
 
     return (

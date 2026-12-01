@@ -1,7 +1,7 @@
 import classNames from 'classnames'
 import styles from 'components/containers/cards/skill-card/skill-card.module.scss'
 import Tag from 'components/containers/tag/tag.component'
-import type { ReactNode } from 'react'
+import type { ReactElement, ReactNode } from 'react'
 
 export interface SkillCardProps {
     /** Title */
@@ -18,8 +18,7 @@ export interface SkillCardProps {
  * A skill card
  * @returns JSX.Element
  */
-// eslint-disable-next-line react/require-default-props
-export default function SkillCard({ title, description, color, tags }: SkillCardProps) {
+export default function SkillCard({ title, description, color, tags }: SkillCardProps): ReactElement {
     return (
         <div className={classNames(styles['skill-card'], styles[`is-${color}`])}>
             <div className={styles['skill-card-header']}>

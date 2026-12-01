@@ -1,6 +1,6 @@
-import React from 'react'
 import classNames from 'classnames'
 import Link from 'next/link'
+import React from 'react'
 import styles from 'components/inputs/button/button.module.scss'
 import type { ComponentProps } from 'react'
 
@@ -28,7 +28,6 @@ export interface ButtonProps
  */
 export default function Button({
     type = 'button',
-    // eslint-disable-next-line react/require-default-props
     onClick,
     color = 'primary-dark',
     isFullWidth = false,
@@ -77,7 +76,7 @@ export default function Button({
             disabled={isDisabled}
             onClick={onClick}
             title={title}
-            // eslint-disable-next-line react/button-has-type
+            // eslint-disable-next-line react/button-has-type -- `type` is typed as button, submit or reset, `button` by default
             type={type}
         >
             {children}

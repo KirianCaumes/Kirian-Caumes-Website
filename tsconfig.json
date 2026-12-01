@@ -29,10 +29,9 @@
   },
   "include": [
     "./src",
-    "eslint.config.mjs",
+    "*.mts",
     "knip.js",
     ".lintstagedrc.js",
-    ".prettierrc.js",
     ".stylelintrc.js",
     "next.config.mjs",
     "cspell.config.js",

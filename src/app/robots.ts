@@ -1,4 +1,4 @@
-import { publicRuntimeConfig } from 'config'
+import { publicRuntimeConfig } from 'config.const'
 import type { MetadataRoute } from 'next'
 
 /** Crawlers explicitly allowed, in addition to the catch-all `*` rule */

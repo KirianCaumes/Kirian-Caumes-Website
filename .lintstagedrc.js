@@ -3,22 +3,25 @@
  * @type {import('lint-staged').Config}
  */
 module.exports = {
-    '*': ['cspell --no-progress --dot --gitignore --no-must-find-files'],
-    '*.{ts,tsx}': [
+    '*': ['cspell --no-progress --dot --gitignore --no-must-find-files .'],
+    '*.{ts,tsx,mts}': [
         "bash -c 'tsc --noEmit'",
-        'prettier --ignore-unknown --check',
-        `eslint --max-warnings=0 --no-warn-ignored --concurrency=auto`,
+        'oxfmt --check --no-error-on-unmatched-pattern',
+        'oxlint --no-error-on-unmatched-pattern',
         'cspell --no-progress --dot --gitignore --no-must-find-files .',
     ],
     '*.{js,jsx,mjs}': [
-        'prettier --ignore-unknown --check',
-        `eslint --max-warnings=0 --no-warn-ignored --concurrency=auto`,
+        'oxfmt --check --no-error-on-unmatched-pattern',
+        'oxlint --no-error-on-unmatched-pattern',
         'cspell --no-progress --dot --gitignore --no-must-find-files .',
     ],
     '*.{css,scss,sass}': [
-        'prettier --ignore-unknown --check',
+        'oxfmt --check --no-error-on-unmatched-pattern',
         'stylelint --max-warnings 0',
         'cspell --no-progress --dot --gitignore --no-must-find-files .',
     ],
-    '*.{html,json,svg,yml,xml}': ['prettier --ignore-unknown --check', 'cspell --no-progress --dot --gitignore --no-must-find-files .'],
+    '*.{html,json,svg,yml,xml}': [
+        'oxfmt --check --no-error-on-unmatched-pattern',
+        'cspell --no-progress --dot --gitignore --no-must-find-files .',
+    ],
 }

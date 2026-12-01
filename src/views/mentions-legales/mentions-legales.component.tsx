@@ -1,13 +1,14 @@
 import Link from 'next/link'
-import styles from 'views/mentions-legales/index.module.scss'
 import Container from 'components/containers/container/container.component'
 import Title from 'components/elements/title/title.component'
+import styles from 'views/mentions-legales/mentions-legales.module.scss'
+import type { ReactElement } from 'react'
 
 /**
  * Mentions légales page (static - server component)
  * @returns JSX.Element
  */
-export default function MentionsLegalesIndexPage() {
+export default function MentionsLegales(): ReactElement {
     return (
         <main className={styles['mentions-legales']}>
             <Container>

@@ -1,5 +1,3 @@
-/* eslint-disable jsdoc/require-jsdoc, @typescript-eslint/consistent-type-definitions */
-// prettier-ignore
 export type Styles = {
   'career-card': string;
   'career-card-body': string;
@@ -9,10 +7,10 @@ export type Styles = {
   'career-card-place': string;
   'career-card-title': string;
   'career-card-void': string;
-}
+};
 
-export type ClassNames = keyof Styles
+export type ClassNames = keyof Styles;
 
-declare const styles: Styles
+declare const styles: Styles;
 
-export default styles
+export default styles;

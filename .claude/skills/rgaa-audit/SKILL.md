@@ -67,7 +67,7 @@ them > hinders them):
 Then the « à vérifier » list, then the criteria found compliant in one line (« 1.2, 6.1, 9.1 : conformes »), so
 the reader knows what was looked at. Do not fix anything until the user picks the findings to fix, unless they
 asked for the fixes up front. When fixing, follow `AGENTS.md` (French copy, short « why » comments citing the
-criterion, `npm run typed-scss-modules` after an SCSS module change) and run `npx tsc --noEmit`, `npm run eslint`
+criterion, `npm run typed-scss-modules` after an SCSS module change) and run `npx tsc --noEmit`, `npm run oxlint`
 and `npm run stylelint`.
 
 A new shared piece or a new convention born from an audit goes into the Accessibility block of `AGENTS.md`, and its

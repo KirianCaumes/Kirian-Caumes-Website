@@ -1,5 +1,5 @@
-import { publicRuntimeConfig } from 'config'
-import MentionsLegales from 'views/mentions-legales/index.component'
+import { publicRuntimeConfig } from 'config.const'
+import MentionsLegales from 'views/mentions-legales/mentions-legales.component'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {

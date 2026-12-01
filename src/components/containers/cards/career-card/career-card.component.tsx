@@ -1,8 +1,8 @@
 import React from 'react'
-import styles from 'components/containers/cards/career-card/career-card.module.scss'
 import useCareerCard from 'components/containers/cards/career-card/career-card.hook'
+import styles from 'components/containers/cards/career-card/career-card.module.scss'
 import Title from 'components/elements/title/title.component'
-import type { ComponentProps } from 'react'
+import type { ComponentProps, ReactElement } from 'react'
 
 export interface CareerCardProps {
     /** Period */
@@ -35,8 +35,7 @@ export interface CareerCardProps {
  * A career card
  * @returns JSX.Element
  */
-// eslint-disable-next-line react/require-default-props
-export default function CareerCard({ period, now, duration: customDuration, title, location, missions }: CareerCardProps) {
+export default function CareerCard({ period, now, duration: customDuration, title, location, missions }: CareerCardProps): ReactElement {
     const { periodEnd, periodStart, duration: calculatedDuration } = useCareerCard({ period, now })
     const duration = customDuration ?? calculatedDuration
 
@@ -74,7 +73,7 @@ export default function CareerCard({ period, now, duration: customDuration, titl
                 <dl>
                     {missions.map((mission, i) => (
                         <React.Fragment
-                            // eslint-disable-next-line react/no-array-index-key
+                            // eslint-disable-next-line react/no-array-index-key -- The missions are a fixed list of the page copy, never reordered
                             key={`mission-${i}`}
                         >
                             <dt className={styles['career-card-mission-title']}>{mission.title}</dt>

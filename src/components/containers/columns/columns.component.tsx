@@ -1,7 +1,7 @@
-import React from 'react'
 import classNames from 'classnames'
+import React from 'react'
 import styles from 'components/containers/columns/columns.module.scss'
-import type { ComponentProps } from 'react'
+import type { ComponentProps, ReactElement } from 'react'
 
 export interface ColumnsProps extends Pick<ComponentProps<'div'>, 'className'> {
     /** Children */
@@ -12,7 +12,7 @@ export interface ColumnsProps extends Pick<ComponentProps<'div'>, 'className'> {
  * A columns
  * @returns JSX.Element
  */
-function Columns({ children, className }: ColumnsProps) {
+function Columns({ children, className }: ColumnsProps): ReactElement {
     return <div className={classNames(styles.columns, className)}>{children}</div>
 }
 
@@ -72,7 +72,6 @@ const DEFAULT_SIZES: ColumnProps['sizes'] = []
  * A column
  * @returns JSX.Element
  */
-// eslint-disable-next-line react/require-default-props
 Columns.Column = function Column({ align = 'left', vAlign, sizes = DEFAULT_SIZES, className = '', children }: ColumnProps) {
     return (
         <div
@@ -80,8 +79,7 @@ Columns.Column = function Column({ align = 'left', vAlign, sizes = DEFAULT_SIZES
                 styles.column,
                 className,
                 { [styles[`is-${align}`]]: align },
-                // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
-                { [styles[`is-v-${vAlign!}`]]: !!vAlign },
+                vAlign && styles[`is-v-${vAlign}`],
                 ...sizes.map(size => [styles[`is-${size}`]]),
             )}
         >

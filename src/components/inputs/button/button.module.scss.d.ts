@@ -1,5 +1,3 @@
-/* eslint-disable jsdoc/require-jsdoc, @typescript-eslint/consistent-type-definitions */
-// prettier-ignore
 export type Styles = {
   'button': string;
   'is-black': string;
@@ -13,10 +11,10 @@ export type Styles = {
   'is-secondary': string;
   'is-tertiary': string;
   'is-white': string;
-}
+};
 
-export type ClassNames = keyof Styles
+export type ClassNames = keyof Styles;
 
-declare const styles: Styles
+declare const styles: Styles;
 
-export default styles
+export default styles;

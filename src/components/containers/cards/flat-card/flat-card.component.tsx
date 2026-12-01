@@ -2,7 +2,7 @@ import classNames from 'classnames'
 import Image from 'next/image'
 import styles from 'components/containers/cards/flat-card/flat-card.module.scss'
 import Title from 'components/elements/title/title.component'
-import type { ComponentProps } from 'react'
+import type { ComponentProps, ReactElement } from 'react'
 
 export interface FlatCardProps extends Pick<ComponentProps<'p'>, 'children'>, Pick<ComponentProps<'img'>, 'alt'> {
     /** ImageSrc */
@@ -17,7 +17,7 @@ export interface FlatCardProps extends Pick<ComponentProps<'p'>, 'children'>, Pi
  * A skill card
  * @returns JSX.Element
  */
-export default function FlatCard({ imageSrc, title, children, align = 'justify', alt }: FlatCardProps) {
+export default function FlatCard({ imageSrc, title, children, align = 'justify', alt }: FlatCardProps): ReactElement {
     return (
         <div className={styles['flat-card']}>
             <div className={styles['flat-card-image-container']}>

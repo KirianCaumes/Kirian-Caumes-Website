@@ -1,5 +1,3 @@
-/* eslint-disable jsdoc/require-jsdoc, @typescript-eslint/consistent-type-definitions */
-// prettier-ignore
 export type Styles = {
   'index-page': string;
   'index-page-row': string;
@@ -15,10 +13,10 @@ export type Styles = {
   'row-about-fade-container': string;
   'row-passions-columns': string;
   'row-skills-fade-container': string;
-}
+};
 
-export type ClassNames = keyof Styles
+export type ClassNames = keyof Styles;
 
-declare const styles: Styles
+declare const styles: Styles;
 
-export default styles
+export default styles;

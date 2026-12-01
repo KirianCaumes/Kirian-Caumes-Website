@@ -1,5 +1,3 @@
-/* eslint-disable jsdoc/require-jsdoc, @typescript-eslint/consistent-type-definitions */
-// prettier-ignore
 export type Styles = {
   'is-black': string;
   'is-grey': string;
@@ -16,10 +14,10 @@ export type Styles = {
   'skill-card-header': string;
   'skill-card-tags': string;
   'skill-card-title': string;
-}
+};
 
-export type ClassNames = keyof Styles
+export type ClassNames = keyof Styles;
 
-declare const styles: Styles
+declare const styles: Styles;
 
-export default styles
+export default styles;

@@ -1,4 +1,4 @@
-import { publicRuntimeConfig } from 'config'
+import { publicRuntimeConfig } from 'config.const'
 
 /**
  * Schema.org JSON-LD (WebSite + ProfilePage + Person) injected on the home page.

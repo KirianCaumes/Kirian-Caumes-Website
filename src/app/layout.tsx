@@ -1,8 +1,8 @@
 import 'styles/index.scss'
 import { Montserrat } from 'next/font/google'
-import { publicRuntimeConfig } from 'config'
-import Layout from 'components/layout/layout/layout.component'
 import GdprBanner from 'components/layout/gdpr-banner/gdpr-banner.component'
+import Layout from 'components/layout/layout/layout.component'
+import { publicRuntimeConfig } from 'config.const'
 import type { Metadata, Viewport } from 'next'
 import type { ReactNode } from 'react'
 

@@ -1,5 +1,3 @@
-/* eslint-disable jsdoc/require-jsdoc, @typescript-eslint/consistent-type-definitions */
-// prettier-ignore
 export type Styles = {
   'column': string;
   'columns': string;
@@ -49,10 +47,10 @@ export type Styles = {
   'is-v-bottom': string;
   'is-v-center': string;
   'is-v-top': string;
-}
+};
 
-export type ClassNames = keyof Styles
+export type ClassNames = keyof Styles;
 
-declare const styles: Styles
+declare const styles: Styles;
 
-export default styles
+export default styles;

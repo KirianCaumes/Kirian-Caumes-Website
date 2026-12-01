@@ -1,61 +1,47 @@
 {
   "editor.formatOnSave": true,
   "editor.formatOnSaveMode": "file",
-  "eslint.validate": ["javascript", "javascriptreact", "typescript", "typescriptreact"],
   "editor.codeActionsOnSave": {
-    "source.fixAll.eslint": "explicit",
+    "source.fixAll.oxc": "explicit",
     "source.fixAll.stylelint": "explicit"
   },
   "files.associations": {
     "*.mjs": "javascript"
   },
   "[typescriptreact]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
+    "editor.defaultFormatter": "oxc.oxc-vscode"
   },
   "[typescript]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
+    "editor.defaultFormatter": "oxc.oxc-vscode"
   },
   "[javascript]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
+    "editor.defaultFormatter": "oxc.oxc-vscode"
   },
   "[javascriptreact]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
+    "editor.defaultFormatter": "oxc.oxc-vscode"
   },
   "[css]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
+    "editor.defaultFormatter": "oxc.oxc-vscode"
   },
   "[scss]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
+    "editor.defaultFormatter": "oxc.oxc-vscode"
   },
   "[sass]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
+    "editor.defaultFormatter": "oxc.oxc-vscode"
   },
   "[html]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
+    "editor.defaultFormatter": "oxc.oxc-vscode"
   },
   "[json]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
+    "editor.defaultFormatter": "oxc.oxc-vscode"
   },
   "[jsonc]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
+    "editor.defaultFormatter": "oxc.oxc-vscode"
   },
   "[markdown]": {
     "editor.defaultFormatter": "vscode.markdown-language-features"
   },
   "editor.lightbulb.enabled": "off",
-  "eslint.workingDirectories": ["./"],
-  "eslint.execArgv": ["--max-old-space-size=8192"],
-  "eslint.run": "onSave",
-  "eslint.options": {
-    "cache": true,
-    "cacheLocation": ".eslintcache"
-  },
-  "eslint.runtime": "node",
-  "eslint.nodeEnv": null,
-  "prettier.documentSelectors": ["**/*.svg"],
-  "prettier.requireConfig": true,
-  "prettier.useEditorConfig": false,
-  "prettier.ignorePath": ".prettierignore",
   "css.validate": false,
   "less.validate": false,
   "scss.validate": false,
@@ -87,7 +73,6 @@
     "**/node_modules/**": true,
     "**/dist/**": true,
     "**/build/**": true,
-    "**/.eslintcache": true,
     "**/.stylelintcache": true,
     "**/log/**": true,
     "**/data/**": true

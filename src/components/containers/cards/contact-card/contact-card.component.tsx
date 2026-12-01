@@ -1,7 +1,7 @@
 import classNames from 'classnames'
 import styles from 'components/containers/cards/contact-card/contact-card.module.scss'
 import Icon from 'components/elements/icon/icon.component'
-import type { ComponentProps } from 'react'
+import type { ComponentProps, ReactElement } from 'react'
 
 export interface ContactCardProps {
     /** Icon name */
@@ -23,7 +23,7 @@ export default function ContactCard({
     title,
     color,
     linkProps: { 'aria-label': ariaLabel, href, rel, target, children },
-}: ContactCardProps) {
+}: ContactCardProps): ReactElement {
     return (
         <div className={classNames(styles['contact-card'], styles[`is-${color}`])}>
             <span className={classNames(styles['contact-card-icon'], styles[`is-${color}`])}>

@@ -1,6 +1,7 @@
 import classNames from 'classnames'
 import React from 'react'
 import styles from 'components/elements/border/border.module.scss'
+import type { ReactElement } from 'react'
 
 export interface BorderProps {
     /** Color */
@@ -13,7 +14,7 @@ export interface BorderProps {
  * A border for div
  * @returns JSX.Element
  */
-export default function Border({ color = 'grey', position = 'bottom' }: BorderProps) {
+export default function Border({ color = 'grey', position = 'bottom' }: BorderProps): ReactElement {
     return (
         <svg
             aria-hidden="true"
